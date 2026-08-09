@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>محاسبه استخوان‌بندی</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: #1f2937;
+
+            padding: 30px;
+            border-radius: 20px;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px;
+
+            border: none;
+            border-radius: 10px;
+
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+
+            padding: 13px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+
+            text-align: center;
+
+            border-radius: 10px;
+
+            background: #374151;
+
+            font-size: 18px;
+        }
+
+        .ratio {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #d1d5db;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>محاسبه استخوان‌بندی</h1>
+
+        <label for="gender">جنسیت:</label>
+
+        <select id="gender">
+            <option value="">انتخاب کنید</option>
+            <option value="men">مرد</option>
+            <option value="women">زن</option>
+        </select>
+
+
+        <label for="height">قد (سانتی‌متر):</label>
+
+        <input
+            type="number"
+            id="height"
+            placeholder="مثلاً 180"
+        >
+
+
+        <label for="wrist">دور مچ (سانتی‌متر):</label>
+
+        <input
+            type="number"
+            id="wrist"
+            placeholder="مثلاً 18"
+            step="0.1"
+        >
+
+
+        <button onclick="calculate()">
+            محاسبه
+        </button>
+
+
+        <div id="result">
+            نتیجه اینجا نمایش داده می‌شود
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function calculate() {
+
+            // گرفتن اطلاعات از صفحه
+            let gender = document.getElementById("gender").value;
+
+            let height = Number(
+                document.getElementById("height").value
+            );
+
+            let wrist = Number(
+                document.getElementById("wrist").value
+            );
+
+
+            // بررسی ورودی‌ها
+            if (gender === "") {
+
+                document.getElementById("result").innerHTML =
+                    "لطفاً جنسیت را انتخاب کنید.";
+
+                return;
+            }
+
+
+            if (height <= 0 || wrist <= 0) {
+
+                document.getElementById("result").innerHTML =
+                    "لطفاً قد و دور مچ را به‌درستی وارد کنید.";
+
+                return;
+            }
+
+
+            // محاسبه نسبت
+            let ratio = height / wrist;
+
+            let result;
+
+
+            // =========================
+            // مرد
+            // =========================
+
+            if (gender === "men") {
+
+                if (ratio > 10.4) {
+
+                    result = "استخوان‌بندی ریز";
+
+                }
+
+                else if (ratio >= 9.6) {
+
+                    result = "استخوان‌بندی متوسط";
+
+                }
+
+                else {
+
+                    result = "استخوان‌بندی درشت";
+                }
+            }
+
+
+            // =========================
+            // زن
+            // =========================
+
+            else if (gender === "women") {
+
+                if (ratio < 10.1) {
+
+                    result = "استخوان‌بندی ریز";
+
+                }
+
+                else if (ratio >= 10.1 && ratio <= 11) {
+
+                    result = "استخوان‌بندی معمولی";
+
+                }
+
+                else if (ratio > 11) {
+
+                    result = "استخوان‌بندی درشت";
+
+                }
+
+                else {
+
+                    result = "Invalid";
+                }
+            }
+
+
+            // نمایش نتیجه
+            document.getElementById("result").innerHTML =
+                result +
+                `<div class="ratio">
+                    نسبت قد به دور مچ: ${ratio.toFixed(2)}
+                </div>`;
+        }
+
+    </script>
+
+</body>
+
+</html>
